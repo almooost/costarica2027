@@ -151,7 +151,7 @@
             hotel.href = hotelUrl.href;
           }
           const price = document.createElement("span");
-          price.textContent = " · Preis für 2 / Aufenthalt: auf Booking prüfen";
+          price.textContent = " · Preis für 2 / Aufenthalt: nicht verfügbar – auf Booking prüfen";
           hotel.append(price);
         }
         for (const [name, score, href, description] of [...(budget[id] || [])].reverse()) {
@@ -170,7 +170,7 @@
           const rating = document.createElement("span");
           rating.className = "score";
           rating.textContent = score + " / 10";
-          info.append(rating, " · " + description + " · Preis für 2 / Aufenthalt: auf Booking prüfen");
+          info.append(rating, " · " + description + " · Preis für 2 / Aufenthalt: nicht verfügbar – auf Booking prüfen");
           hotel.append(title, info);
           hotelColumn.querySelector(".label").after(hotel);
         }
