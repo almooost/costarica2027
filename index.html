@@ -20,6 +20,8 @@
     #print-itinerary{display:none}
     .highlights{font-size:.9rem;background:#edf3e6;border-radius:4px;padding:10px 12px;margin:0 0 20px}
     .site-header{position:sticky;top:0;z-index:10;background:var(--dark);color:white;padding:14px 0;box-shadow:0 2px 8px #0002}.hero{padding-top:0}.stop{scroll-margin-top:80px}.stop-menu{position:relative}.stop-menu summary{cursor:pointer;list-style:none;border:1px solid #ffffff77;border-radius:4px;padding:7px 12px;font-size:.85rem;font-weight:700}.stop-menu summary::-webkit-details-marker{display:none}.stop-menu summary:focus-visible{outline:3px solid var(--lime);outline-offset:3px}.stop-menu summary::after{content:" ▾"}.menu-icon{display:none}.stop-menu-links{position:absolute;right:0;top:calc(100% + 8px);width:min(270px,calc(100vw - 40px));max-height:min(65vh,500px);overflow-y:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px #0003;padding:6px}.nav .stop-menu-links a{display:block;border:0;border-radius:3px;padding:7px 10px;font-size:.88rem}.nav .stop-menu-links a:hover,.nav .stop-menu-links a:focus-visible{background:#e8ede0}
+    .stay-pick{font:inherit;font-size:.78rem;font-weight:700;color:var(--dark);background:#edf3e6;border:1px solid #abc1aa;border-radius:4px;padding:6px 10px;margin:0 0 10px;cursor:pointer}.stay-pick[aria-pressed="true"]{background:var(--dark);color:white}.planning-card .stay-pick{display:block;margin-top:12px}.hide-stays .stop .columns>div:first-child,.hide-stays .extra-links,.hide-stays .extras>.hint,.hide-stays #gespeicherte-links{display:none}.hide-stays .stop .columns{grid-template-columns:1fr}.pdf-action label{display:block;font-size:.85rem;margin-top:10px}.pdf-action input{accent-color:var(--lime)}.budget-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:center}.budget-grid input,.budget-currency{font:inherit;width:100%;padding:7px;border:1px solid #aebfb0;border-radius:4px}.budget-grid strong{font-size:.8rem}.backup-actions button,.backup-actions label{display:inline-block;font:inherit;font-size:.85rem;font-weight:700;background:var(--dark);color:white;border:0;border-radius:4px;padding:9px 12px;margin:4px 8px 4px 0;cursor:pointer}.backup-actions input{max-width:100%;font:inherit;font-size:.85rem}
+    section[id],#start,#fluege,#budget-card,#buchungen-card,#notizen-card,#quellen{scroll-margin-top:80px}.stop-menu .menu-group>summary{border:1px solid var(--line);background:#edf3e6;color:var(--ink);margin:4px 0;padding:10px}.stop-menu .menu-group>summary::after{content:" +";float:right}.stop-menu .menu-group[open]>summary::after{content:" −"}.hide-stays .menu-stays,.hide-stays .route a[href="#gespeicherte-links"]{display:none}
     @media(max-width:720px){.menu-label{display:none}.menu-icon{display:inline;font-size:1.35rem;line-height:1}.stop-menu summary::after{content:none}}
     @media print{body.pdf-ready{background:white;color:#111;font:11pt/1.45 system-ui,sans-serif}body.pdf-ready > :not(#print-itinerary){display:none!important}body.pdf-ready #print-itinerary{display:block}#print-itinerary h1{font-size:24pt;margin:0 0 8pt;letter-spacing:normal}#print-itinerary h2{font-size:16pt;margin:16pt 0 4pt;letter-spacing:normal}#print-itinerary h3{font:700 11pt/1.3 system-ui,sans-serif;margin:10pt 0 4pt}#print-itinerary p{margin:4pt 0;white-space:pre-wrap;overflow-wrap:anywhere}#print-itinerary ul{margin:4pt 0;padding-left:18pt}#print-itinerary li{margin:3pt 0;overflow-wrap:anywhere}#print-itinerary article{break-inside:avoid;border-top:1px solid #aaa;margin-top:12pt}#print-itinerary a{color:#111;overflow-wrap:anywhere}}
   </style>
@@ -29,8 +31,11 @@
     <nav class="nav wrap" aria-label="Hauptnavigation">
       <span class="brand">Pura vida / Reisejournal</span>
       <details class="stop-menu" id="stop-menu">
-        <summary aria-label="Reisestationen"><span class="menu-label">Stationen</span><span class="menu-icon" aria-hidden="true">☰</span></summary>
+        <summary aria-label="Reisemenü"><span class="menu-label">Reisemenü</span><span class="menu-icon" aria-hidden="true">☰</span></summary>
         <div class="stop-menu-links">
+          <details class="menu-group">
+          <summary>Die Reise</summary>
+          <a href="#karte">Karte</a>
           <a href="#alajuela-an">01 Alajuela · Ankunft</a>
           <a href="#uvita">02 Uvita</a>
           <a href="#drake">03 Drake Bay</a>
@@ -41,11 +46,26 @@
           <a href="#fortuna">08 La Fortuna</a>
           <a href="#tortuguero">09 Tortuguero</a>
           <a href="#alajuela-ab">10 Alajuela · Abreise</a>
+          </details>
+          <details class="menu-group">
+          <summary>Weitere Informationen</summary>
+          <a href="#start">Start &amp; PDF</a>
+          <a href="#fluege">Flüge</a>
+          <a href="#budget-card">Budget</a>
+          <a href="#buchungen-card">Buchungen</a>
+          <a href="#notizen-card">Notizen sichern</a>
+          <a href="#mietwagen">Mietwagen</a>
+          <a href="#packliste">Packliste &amp; Vorbereitung</a>
+          <a class="menu-stays" href="#gespeicherte-links">Eure Favoriten</a>
+          <a href="#notfall">Notfallkontakte</a>
+          <a href="#vorbereitung">Vor der Abreise</a>
+          <a href="#quellen">Quellen &amp; Planung</a>
+          </details>
         </div>
       </details>
     </nav>
   </div>
-  <header class="hero">
+  <header class="hero" id="start">
     <div class="wrap">
       <div class="hero-grid">
         <div><p class="eyebrow">Eine Reise für zwei · 16. April — 17. Mai 2027</p><h1>Costa<br><em>Rica.</em></h1><p class="intro">Von wilden Pazifikstränden über den Nebelwald bis zu den Kanälen der Karibik. Eine grosse Runde, voller kleiner Abenteuer.</p></div>
@@ -53,11 +73,11 @@
       </div>
       <div class="countdown" id="countdown" aria-live="polite">Reisebeginn: <strong><time datetime="2027-04-16">16. April 2027</time></strong></div>
       <div class="countdown" id="today-stop" aria-live="polite"><time id="today-date"></time><a id="today-link" href="#route" hidden><time id="today-link-date"></time><span id="today-destination"></span></a><span id="today-message"></span></div>
-      <div class="pdf-action"><button type="button" id="export-pdf">Route &amp; Notizen als PDF</button><p>Gespeicherte Notizen ohne Hotelempfehlungen. Im Druckdialog «Als PDF speichern» wählen.</p><p id="pdf-status" role="status"></p><noscript><p>Für den PDF-Export bitte JavaScript aktivieren.</p></noscript></div>
+      <div class="pdf-action"><button type="button" id="export-pdf">Route &amp; Notizen als PDF</button> <button type="button" id="toggle-stays" aria-pressed="false">Unterkünfte ausblenden</button><label><input id="pdf-stays" type="checkbox" checked> Markierte Unterkünfte ins PDF aufnehmen</label><p>Nur gespeicherte Notizen und markierte Unterkünfte. Im Druckdialog «Als PDF speichern» wählen.</p><p id="stay-status" role="status"></p><p id="pdf-status" role="status"></p><noscript><p>Für den PDF-Export bitte JavaScript aktivieren.</p></noscript></div>
     </div>
   </header>
   <main>
-    <div class="wrap"><div class="stats" aria-label="Reise auf einen Blick"><div><strong>16. Apr.</strong><span>Hinflug Zürich → San José</span></div><div><strong>17. Mai</strong><span>Rückflug San José → Zürich</span></div><div><strong>31</strong><span>Nächte unterwegs</span></div><div><strong>4×4</strong><span>Mietwagen geplant</span></div></div></div>
+    <div class="wrap"><div class="stats" id="fluege" aria-label="Reise auf einen Blick"><div><strong>16. Apr. · 10:10</strong><span>LX 8036 · Zürich → San José</span></div><div><strong>17. Mai · 18:50</strong><span>LX 8038 · San José → Zürich</span></div><div><strong>31</strong><span>Nächte unterwegs</span></div><div><strong>4×4</strong><span>Mietwagen geplant</span></div></div><p class="planning-note">Flugnummern und Abflugzeiten gemäss euren Angaben; bitte Zeiten und Flughäfen anhand der Buchung bestätigen.</p></div>
     <section id="karte" class="map-section"><div class="wrap"><div class="section-top"><div><span class="eyebrow">Eure Reise auf einen Blick</span><h2>Die Route auf der Karte.</h2></div><p>Das Auto zeigt die geplante Station für das gewählte Datum. Es folgt dem Reiseplan, nicht eurem tatsächlichen Standort.</p></div><div class="map-layout"><div class="map-frame"><svg id="route-map" viewBox="0 0 720 580" role="img" aria-labelledby="map-title map-desc"><title id="map-title">Schematische Karte der Costa-Rica-Reise</title><desc id="map-desc">Die Stationen sind in der Reihenfolge des Reiseplans verbunden. Das Auto markiert die geplante Station am ausgewählten Datum.</desc><rect width="720" height="580" fill="#d5e9e9"></rect><path id="map-land" fill="#edf4e6" stroke="#90aa98" stroke-width="2"></path><polyline id="map-line" fill="none" stroke="#39745a" stroke-width="3" stroke-dasharray="7 7" stroke-linejoin="round"></polyline><g id="map-points"></g><g id="map-car" aria-hidden="true"><circle r="17" fill="#123f37" stroke="#fffefa" stroke-width="3"></circle><path d="M-10 3h20v-6l-3-5H-5l-3 5h-2z M-5-7l-2 4H5L3-7z" fill="#d8e985"></path><circle cx="-6" cy="5" r="2" fill="#fff"></circle><circle cx="6" cy="5" r="2" fill="#fff"></circle></g></svg></div><div class="map-details"><label for="map-date">Reisedatum auswählen</label><input id="map-date" type="date"><br><button id="map-today" type="button">Zurück zu heute</button><output id="map-position" aria-live="polite">Reiseplan wird geladen …</output><p>Am Wechseltag zeigt das Auto die nächste Station; genaue Fahrtzeiten sind nicht hinterlegt. Vor Reisebeginn steht es am Start, danach am Ziel. Datum nach Ortszeit Costa Rica.</p><p>Gerade Verbindungslinien sind keine Fahrroute. Drake Bay und Tortuguero können Bootstransfers erfordern. Für die Navigation aktuelle Strassen und Fahrpläne prüfen. Kartengrundlage: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p><noscript><p>Für die dynamische Position bitte JavaScript aktivieren.</p></noscript></div></div></div></section>
     <section id="route"><div class="wrap"><div class="section-top"><div><span class="eyebrow">Von Küste zu Küste</span><h2>Die Route.</h2></div><p>Zehn Aufenthalte, neun Reiseziele und viel Zeit für Natur. Hotelbewertungen ab 8/10; Suchlinks für zwei Erwachsene und die jeweiligen Reisedaten. Aktivitätszeiten sind grobe Richtwerte ohne Anfahrt.</p></div><nav class="route" aria-label="Reisestationen"><a href="#karte">Karte</a><a href="#alajuela-an">01 Alajuela</a><a href="#uvita">02 Uvita</a><a href="#drake">03 Drake Bay</a><a href="#manuel">04 Manuel Antonio</a><a href="#samara">05 Sámara</a><a href="#monteverde">06 Monteverde</a><a href="#bijagua">07 Bijagua</a><a href="#fortuna">08 La Fortuna</a><a href="#tortuguero">09 Tortuguero</a><a href="#alajuela-ab">10 Alajuela</a><a href="#mietwagen">Mietwagen</a><a href="#packliste">Packliste &amp; Vorbereitung</a><a href="#gespeicherte-links">Eure Links</a><a href="#notfall">Notfallkontakte</a></nav></div></section>
     <section class="stops" aria-label="Stationen und Empfehlungen"><div class="wrap">
@@ -82,6 +102,25 @@
       </div>
       <p class="planning-note">Vor Buchung schriftliche Gesamtangebote für dieselben Abholzeiten vergleichen: 4WD/4×4 bestätigen, Pflicht-Haftpflicht und Fahrzeugschutz, Selbstbehalt, Steuern, Flughafengebühren, Kilometer, Zweitfahrer, Kaution und Stornierung prüfen. Für Drake Bay und Tortuguero eventuell Parkkosten am Bootsanleger einkalkulieren. Furt- und Strandfahrten können vom Mietvertrag und Versicherungsschutz ausgeschlossen sein; keine riskanten Flussquerungen.</p>
     </div></section>
+    <section id="reiseplanung" class="planning"><div class="wrap"><div class="section-top"><div><span class="eyebrow">Gemeinsam planen</span><h2>Budget &amp; Buchungen.</h2></div><p>Für zwei Personen. Alles bleibt in diesem Browser auf diesem Gerät und kann beim Löschen der Browserdaten verloren gehen.</p></div><div class="planning-grid">
+      <div class="planning-card" id="budget-card"><h3>Reisebudget</h3><p>Geplante und bisher ausgegebene Beträge in einer Währung eintragen. Ein Währungswechsel rechnet die Beträge nicht um.</p><label for="budget-currency">Währung</label><select class="budget-currency" id="budget-currency"><option>CHF</option><option>USD</option><option>EUR</option><option>CRC</option></select>
+        <div class="budget-grid" id="budget-grid"><strong>Kategorie</strong><strong>Geplant</strong><strong>Ausgegeben</strong>
+          <span>Unterkünfte</span><input type="number" min="0" step="0.01" data-budget="stays" data-kind="planned" aria-label="Unterkünfte geplant"><input type="number" min="0" step="0.01" data-budget="stays" data-kind="spent" aria-label="Unterkünfte ausgegeben">
+          <span>Mietwagen &amp; Sprit</span><input type="number" min="0" step="0.01" data-budget="car" data-kind="planned" aria-label="Mietwagen geplant"><input type="number" min="0" step="0.01" data-budget="car" data-kind="spent" aria-label="Mietwagen ausgegeben">
+          <span>Aktivitäten</span><input type="number" min="0" step="0.01" data-budget="activities" data-kind="planned" aria-label="Aktivitäten geplant"><input type="number" min="0" step="0.01" data-budget="activities" data-kind="spent" aria-label="Aktivitäten ausgegeben">
+          <span>Essen</span><input type="number" min="0" step="0.01" data-budget="food" data-kind="planned" aria-label="Essen geplant"><input type="number" min="0" step="0.01" data-budget="food" data-kind="spent" aria-label="Essen ausgegeben">
+          <span>Sonstiges</span><input type="number" min="0" step="0.01" data-budget="other" data-kind="planned" aria-label="Sonstiges geplant"><input type="number" min="0" step="0.01" data-budget="other" data-kind="spent" aria-label="Sonstiges ausgegeben">
+        </div><p id="budget-total" aria-live="polite"></p><p id="budget-status" class="planning-note" role="status"></p></div>
+      <div class="planning-card" id="buchungen-card"><h3>Buchungs-Checkliste</h3><ul class="checklist">
+        <li><label><input type="checkbox" data-check="reserve-stays">Unterkünfte und Stornobedingungen bestätigen</label></li>
+        <li><label><input type="checkbox" data-check="reserve-car">4×4 und Versicherung reservieren</label></li>
+        <li><label><input type="checkbox" data-check="reserve-corcovado">Corcovado-Guide und Eintritt reservieren</label></li>
+        <li><label><input type="checkbox" data-check="reserve-parks">Nationalparktickets und Öffnungszeiten prüfen</label></li>
+        <li><label><input type="checkbox" data-check="reserve-drake">Boot und Parkplatz für Drake Bay abstimmen</label></li>
+        <li><label><input type="checkbox" data-check="reserve-tortuguero">Boot und Parkplatz für Tortuguero abstimmen</label></li>
+      </ul><p id="booking-status" class="planning-note" role="status"></p></div>
+      <div class="planning-card backup-actions" id="notizen-card"><h3>Notizen sichern</h3><p>Notizen als JSON-Datei sichern oder wieder importieren. Beim Import werden neue Einträge ergänzt, bestehende bleiben erhalten. Die Datei enthält persönliche Notizen und Links; sicher aufbewahren. Budget, Häkchen und Unterkunftsauswahl sind nicht enthalten.</p><button id="notes-export" type="button">Notizen sichern</button><label for="notes-import">Notizen importieren</label><input id="notes-import" type="file" accept=".json,application/json"><p id="notes-backup-status" role="status"></p></div>
+    </div></div></section>
     <section id="packliste"><div class="wrap"><div class="section-top"><div><span class="eyebrow">Für zwei &amp; unterwegs</span><h2>Die Packliste.</h2></div><p>Leicht packen und unterwegs waschen. Häkchen werden nur in diesem Browser gespeichert; sie werden nicht zwischen Geräten geteilt und können beim Löschen der Browserdaten verloren gehen.</p></div>
       <p id="checklist-status" class="planning-note" role="status"></p><div class="planning-grid">
         <div class="planning-card"><h3>Kleidung &amp; Schuhe</h3><ul class="checklist">
@@ -126,8 +165,8 @@
       <div class="note emergency-contact"><h3>Vorher persönlich ergänzen</h3><p>24-Stunden-Nummer eurer Reiseversicherung, Pannenhilfe des Mietwagenanbieters, zuständige Botschaft und private Notfallkontakte im Handy und offline hinterlegen.</p></div>
       <div class="note emergency-contact"><h3>Unterwegs</h3><p>Bei Unfall zuerst Verletzte versorgen lassen und 911 anrufen, danach Mietwagenfirma und Versicherung informieren. Für Bootstouren Unterkunft und Rückkehrzeit hinterlassen.</p></div>
     </div><p class="planning-note">Quellen: <a href="https://www.visitcostarica.com/more/important-numbers">Visit Costa Rica: 911 und Touristeninformation</a> · <a href="https://www.costaricantimes.com/costa-rica-poison-center-number/80353">Giftzentrale</a> · <a href="https://sitiooij.poder-judicial.go.cr/index.php/menu-ayuda/servicios-policiales/servicios-a-personas/reporte-de-perdida-o-extravio-pasaporte">OIJ: Passverlust</a>. Nummern vor der Reise nochmals prüfen.</p></div></section>
-    <section class="notes"><div class="wrap"><div class="section-top"><div><span class="eyebrow">Gut zu wissen</span><h2>Vor der Abreise.</h2></div><p>Die Route ist ein Vorschlag. Fahrzeiten sind grobe Richtwerte ohne Gewähr; Wetter, Verkehr und Bootsfahrpläne können sie verändern.</p></div><div class="note-grid"><div class="note"><h3>Früh reservieren</h3><p>Corcovado mit zugelassenem Guide und Eintritt organisieren. Für Manuel Antonio und weitere Parks Tickets und Regeln über <a href="https://serviciosenlinea.sinac.go.cr/">SINAC</a> prüfen. Verfügbarkeit kann begrenzt sein.</p></div><div class="note"><h3>Unterwegs mit 4×4</h3><p>April und Mai liegen am Übergang zur Regenzeit. Möglichst bei Tageslicht fahren, Zeitpuffer einplanen und Bedingungen vor Ort prüfen. Bootstransfers nach Drake Bay und Tortuguero vorab abstimmen.</p></div><div class="note"><h3>Hotels &amp; Preise</h3><p>Bewertungen sind Momentaufnahmen vom 19. Dezember 2026, keine Live-Daten. Ein verlässlicher Preis für eure Daten war nicht abrufbar. Die Booking-Suche ist auf zwei Erwachsene und eure Nächte voreingestellt; Gesamtpreise, Steuern, Zimmerart und Stornobedingungen dort prüfen. Günstigste Verfügbarkeit ist nicht garantiert. Airbnb nutzt eine eigene 5-Punkte-Skala.</p></div></div></div></section>
-    <div class="sources wrap"><p><strong>Quellen &amp; Planung:</strong> Die Hotelnamen verlinken direkt auf die jeweiligen Booking.com-Einträge; die Bewertung für Hideaway Rio Celeste und Kakao Lodge stammt aus der <a href="https://www.booking.com/city/cr/bijagua.id.html">Bijagua-Übersicht</a>. Airbnb-Beispiele und direkte Hotelseiten sind bei den jeweiligen Stationen verlinkt; Bewertungen und Unterkunftsbeschreibungen wurden am 19. Dezember 2026 recherchiert und sind keine Live-Daten. Weitere Hinweise: <a href="https://www.visitcostarica.com/">Offizielles Tourismusportal</a> · <a href="https://nationalparksatlas.com/en/costa-rica">Nationalparks &amp; Corcovado</a> · <a href="https://ticotravel.com/how-to-buy-costa-rica-national-park-tickets-on-sinac/">Parktickets &amp; Schliesszeiten</a> · <a href="https://puraosa.com/getting-to-drake-bay">Anreise Drake Bay</a> · <a href="https://tortuguero-national-park.com/plan-your-visit/">Anreise Tortuguero &amp; Schildkrötensaison</a>. Zeiten und Regeln vor Ort erneut prüfen.</p></div>
+    <section class="notes" id="vorbereitung"><div class="wrap"><div class="section-top"><div><span class="eyebrow">Gut zu wissen</span><h2>Vor der Abreise.</h2></div><p>Die Route ist ein Vorschlag. Fahrzeiten sind grobe Richtwerte ohne Gewähr; Wetter, Verkehr und Bootsfahrpläne können sie verändern.</p></div><div class="note-grid"><div class="note"><h3>Früh reservieren</h3><p>Corcovado mit zugelassenem Guide und Eintritt organisieren. Für Manuel Antonio und weitere Parks Tickets und Regeln über <a href="https://serviciosenlinea.sinac.go.cr/">SINAC</a> prüfen. Verfügbarkeit kann begrenzt sein.</p></div><div class="note"><h3>Unterwegs mit 4×4</h3><p>April und Mai liegen am Übergang zur Regenzeit. Möglichst bei Tageslicht fahren, Zeitpuffer einplanen und Bedingungen vor Ort prüfen. Bootstransfers nach Drake Bay und Tortuguero vorab abstimmen.</p></div><div class="note"><h3>Hotels &amp; Preise</h3><p>Bewertungen sind Momentaufnahmen vom 19. Dezember 2026, keine Live-Daten. Ein verlässlicher Preis für eure Daten war nicht abrufbar. Die Booking-Suche ist auf zwei Erwachsene und eure Nächte voreingestellt; Gesamtpreise, Steuern, Zimmerart und Stornobedingungen dort prüfen. Günstigste Verfügbarkeit ist nicht garantiert. Airbnb nutzt eine eigene 5-Punkte-Skala.</p></div></div></div></section>
+    <div class="sources wrap" id="quellen"><p><strong>Quellen &amp; Planung:</strong> Die Hotelnamen verlinken direkt auf die jeweiligen Booking.com-Einträge; die Bewertung für Hideaway Rio Celeste und Kakao Lodge stammt aus der <a href="https://www.booking.com/city/cr/bijagua.id.html">Bijagua-Übersicht</a>. Airbnb-Beispiele und direkte Hotelseiten sind bei den jeweiligen Stationen verlinkt; Bewertungen und Unterkunftsbeschreibungen wurden am 19. Dezember 2026 recherchiert und sind keine Live-Daten. Weitere Hinweise: <a href="https://www.visitcostarica.com/">Offizielles Tourismusportal</a> · <a href="https://nationalparksatlas.com/en/costa-rica">Nationalparks &amp; Corcovado</a> · <a href="https://ticotravel.com/how-to-buy-costa-rica-national-park-tickets-on-sinac/">Parktickets &amp; Schliesszeiten</a> · <a href="https://puraosa.com/getting-to-drake-bay">Anreise Drake Bay</a> · <a href="https://tortuguero-national-park.com/plan-your-visit/">Anreise Tortuguero &amp; Schildkrötensaison</a>. Zeiten und Regeln vor Ort erneut prüfen.</p></div>
   </main>
   <footer><div class="wrap"><span>Pura vida · Costa Rica 2027</span><span>Mit Vorfreude geplant für zwei.</span></div></footer>
   <div id="print-itinerary"></div>
@@ -147,20 +186,66 @@
       const checklistStatus = document.getElementById("checklist-status");
       for (const checkbox of document.querySelectorAll("input[data-check]")) {
         const key = "costa-rica-2027-check-" + checkbox.dataset.check;
+        const status = checkbox.closest("#reiseplanung") ? document.getElementById("booking-status") : checklistStatus;
         try {
           checkbox.checked = localStorage.getItem(key) === "1";
         } catch (error) {
-          checklistStatus.textContent = "Die Häkchen konnten nicht geladen werden. Browser-Speicher prüfen.";
+          status.textContent = "Die Häkchen konnten nicht geladen werden. Browser-Speicher prüfen.";
         }
         checkbox.addEventListener("change", () => {
           try {
             localStorage.setItem(key, checkbox.checked ? "1" : "0");
-            checklistStatus.textContent = "Häkchen auf diesem Gerät gespeichert.";
+            status.textContent = "Häkchen auf diesem Gerät gespeichert.";
           } catch (error) {
-            checklistStatus.textContent = "Häkchen konnten nicht gespeichert werden. Browser-Speicher prüfen.";
+            status.textContent = "Häkchen konnten nicht gespeichert werden. Browser-Speicher prüfen.";
           }
         });
       }
+      const budgetKey = "costa-rica-2027-budget";
+      const budgetCurrency = document.getElementById("budget-currency");
+      const budgetFields = [...document.querySelectorAll("[data-budget]")];
+      const budgetStatus = document.getElementById("budget-status");
+      function updateBudgetTotal() {
+        const sums = {planned:0, spent:0};
+        for (const input of budgetFields) sums[input.dataset.kind] += Number(input.value || 0);
+        const format = (number) => new Intl.NumberFormat("de-CH", {style:"currency", currency:budgetCurrency.value}).format(number);
+        document.getElementById("budget-total").textContent = "Geplant: " + format(sums.planned) + " · Ausgegeben: " + format(sums.spent) + " · Differenz: " + format(sums.planned - sums.spent);
+      }
+      try {
+        const raw = localStorage.getItem(budgetKey);
+        if (raw !== null) {
+          const data = JSON.parse(raw);
+          if (!data || !["CHF","USD","EUR","CRC"].includes(data.currency) || !data.values || typeof data.values !== "object" || Array.isArray(data.values)) throw new Error("Ungültiges Budget");
+          budgetCurrency.value = data.currency;
+          for (const input of budgetFields) {
+            const value = data.values[input.dataset.budget + "-" + input.dataset.kind];
+            if (value !== undefined && (typeof value !== "string" || (value !== "" && (!Number.isFinite(Number(value)) || Number(value) < 0)))) throw new Error("Ungültiger Betrag");
+            input.value = value || "";
+          }
+        }
+        updateBudgetTotal();
+      } catch (error) {
+        budgetCurrency.disabled = true;
+        budgetFields.forEach((input) => { input.disabled = true; });
+        budgetStatus.textContent = "Budget konnte nicht geladen werden. Speichern ist zum Schutz der Daten deaktiviert.";
+      }
+      function saveBudget() {
+        if (budgetFields.some((input) => !input.validity.valid)) {
+          budgetStatus.textContent = "Bitte gültige, nicht negative Beträge eingeben.";
+          return;
+        }
+        const values = {};
+        for (const input of budgetFields) values[input.dataset.budget + "-" + input.dataset.kind] = input.value;
+        try {
+          localStorage.setItem(budgetKey, JSON.stringify({currency:budgetCurrency.value, values}));
+          budgetStatus.textContent = "Budget auf diesem Gerät gespeichert.";
+          updateBudgetTotal();
+        } catch (error) {
+          budgetStatus.textContent = "Budget konnte nicht gespeichert werden. Browser-Speicher prüfen.";
+        }
+      }
+      budgetFields.forEach((input) => input.addEventListener("input", saveBudget));
+      budgetCurrency.addEventListener("change", saveBudget);
       const stops = {
         "alajuela-an": {place:"Alajuela, Costa Rica", in:"2027-04-16", out:"2027-04-17"},
         uvita: {place:"Uvita, Costa Rica", in:"2027-04-17", out:"2027-04-20", direct:[["Hotel FAREMITI","https://www.hotel-uvita.com/"]]},
@@ -365,8 +450,65 @@
         a.textContent = text;
         a.href = href;
         parent.append(a);
+        return a;
       }
+      link(document.querySelector("nav.route"), "Budget & Buchungen", "#reiseplanung");
       const noteSources = new Map();
+      const stayKey = "costa-rica-2027-selected-stays";
+      const stayStatus = document.getElementById("stay-status");
+      const stayButtons = new Map();
+      let selectedStays = [];
+      let staysAvailable = true;
+      try {
+        const saved = localStorage.getItem(stayKey);
+        if (saved !== null) {
+          selectedStays = JSON.parse(saved);
+          if (!Array.isArray(selectedStays) || !selectedStays.every((item) => item && typeof item.key === "string" && typeof item.name === "string" && Object.hasOwn(stops, item.stopId) && typeof item.url === "string" && /^https?:\/\//i.test(item.url))) throw new Error("Ungültige Unterkunftsauswahl");
+        }
+      } catch (error) {
+        selectedStays = [];
+        staysAvailable = false;
+        stayStatus.textContent = "Unterkunftsauswahl konnte nicht geladen werden. Speichern ist zum Schutz der Daten deaktiviert.";
+      }
+      function refreshStayButtons() {
+        for (const [key, buttons] of stayButtons) {
+          const selected = selectedStays.some((item) => item.key === key);
+          for (const button of buttons) {
+            button.setAttribute("aria-pressed", String(selected));
+            button.textContent = selected ? "✓ Für PDF markiert" : "Für PDF markieren";
+          }
+        }
+      }
+      function registerStay(element, stopId, key, name, url) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "stay-pick";
+        button.disabled = !staysAvailable;
+        button.setAttribute("aria-label", name + " für PDF markieren oder Markierung entfernen");
+        if (!stayButtons.has(key)) stayButtons.set(key, []);
+        stayButtons.get(key).push(button);
+        element.after(button);
+        button.addEventListener("click", () => {
+          const next = selectedStays.some((item) => item.key === key)
+            ? selectedStays.filter((item) => item.key !== key)
+            : [...selectedStays, {key, stopId, name, url}];
+          try {
+            localStorage.setItem(stayKey, JSON.stringify(next));
+            selectedStays = next;
+            stayStatus.textContent = "Unterkunftsauswahl auf diesem Gerät gespeichert.";
+            refreshStayButtons();
+          } catch (error) {
+            stayStatus.textContent = "Unterkunftsauswahl konnte nicht gespeichert werden. Browser-Speicher prüfen.";
+            button.textContent = "Speichern fehlgeschlagen";
+          }
+        });
+      }
+      const toggleStays = document.getElementById("toggle-stays");
+      toggleStays.addEventListener("click", () => {
+        const hidden = document.body.classList.toggle("hide-stays");
+        toggleStays.setAttribute("aria-pressed", String(hidden));
+        toggleStays.textContent = hidden ? "Unterkünfte einblenden" : "Unterkünfte ausblenden";
+      });
       for (const [id, stop] of Object.entries(stops)) {
         const article = document.getElementById(id);
         const description = document.createElement("p");
@@ -428,6 +570,10 @@
           hotel.append(title, info);
           hotelColumn.querySelector(".label").after(hotel);
         }
+        for (const hotel of hotelColumn.querySelectorAll("a.hotel")) {
+          const name = hotel.querySelector("strong").textContent.replace(/\s*↗$/, "");
+          registerStay(hotel, id, id + ":hotel:" + name, name, hotel.href);
+        }
         const activityList = article.querySelector(".columns ul");
         [...activityList.children].forEach((item, index) => {
           const time = activityTimes[id][index];
@@ -450,8 +596,14 @@
         link(links, "Booking: 8+ günstigste zuerst · Preis für 2 prüfen ↗", "https://www.booking.com/searchresults.html?" + bookingParams);
         const params = new URLSearchParams({checkin:stop.in, checkout:stop.out, adults:"2"});
         link(links, "Airbnb-Suche · 2 Personen ↗", "https://www.airbnb.com/s/" + encodeURIComponent(stop.place) + "/homes?" + params);
-        for (const [name, url] of stop.direct || []) link(links, name + " · direkt ↗", url);
-        if (stop.airbnb) link(links, "Airbnb: " + stop.airbnb[0] + " ↗", stop.airbnb[1]);
+        for (const [name, url] of stop.direct || []) {
+          const direct = link(links, name + " · direkt ↗", url);
+          registerStay(direct, id, id + ":direct:" + name, name + " · direkt", url);
+        }
+        if (stop.airbnb) {
+          const airbnb = link(links, "Airbnb: " + stop.airbnb[0] + " ↗", stop.airbnb[1]);
+          registerStay(airbnb, id, id + ":airbnb:" + stop.airbnb[1], stop.airbnb[0], stop.airbnb[1]);
+        }
         for (const [name, url] of savedStays[id] || []) link(links, name + " ↓", url);
         extra.append(links);
         if (priceExamples[id]) {
@@ -633,6 +785,14 @@
           loaded: () => available,
           hasDraft: () => editing !== null || Boolean(notes.value.trim() || url.value.trim()),
           entries: () => entries,
+          merge: (incoming) => {
+            const next = entries.slice();
+            for (const entry of incoming) if (!next.some((existing) => existing.notes === entry.notes && existing.url === entry.url)) next.push(entry);
+            if (next.length === entries.length) return true;
+            if (!persist(next)) return false;
+            renderNotes();
+            return true;
+          },
           focus: () => { article.querySelector(".stop-toggle").open = true; details.open = true; notes.focus(); }
         });
         const stopBody = article.querySelector(".stop-body");
@@ -644,6 +804,85 @@
         stopToggle.prepend(stopSummary);
         stopBody.append(stopToggle);
       }
+      for (const [id, favorites] of Object.entries(savedStays)) {
+        for (const [, href] of favorites) {
+          const favorite = document.getElementById(href.slice(1));
+          const anchors = favorite.querySelectorAll("a");
+          const name = favorite.querySelector("h3").textContent + (anchors.length > 1 ? " (Zeitraum laut Route)" : "");
+          registerStay(favorite.lastElementChild, id, "favorite:" + favorite.id, name, anchors[anchors.length - 1].href);
+        }
+      }
+      refreshStayButtons();
+      const backupStatus = document.getElementById("notes-backup-status");
+      function notesReady(status) {
+        for (const source of noteSources.values()) {
+          if (!source.loaded()) {
+            status.textContent = "Notizen konnten nicht geladen werden. Browser-Speicher prüfen.";
+            source.focus();
+            return false;
+          }
+          if (source.hasDraft()) {
+            status.textContent = "Bitte offene Notizen zuerst speichern oder die Bearbeitung abbrechen.";
+            source.focus();
+            return false;
+          }
+        }
+        return true;
+      }
+      document.getElementById("notes-export").addEventListener("click", () => {
+        if (!notesReady(backupStatus)) return;
+        const entries = {};
+        for (const [id, source] of noteSources) entries[id] = source.entries();
+        const blob = new Blob([JSON.stringify({format:"costa-rica-2027-notes", version:1, entries}, null, 2)], {type:"application/json"});
+        const objectUrl = URL.createObjectURL(blob);
+        const download = document.createElement("a");
+        download.href = objectUrl;
+        download.download = "costa-rica-2027-notizen.json";
+        document.body.append(download);
+        download.click();
+        download.remove();
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+        backupStatus.textContent = "Download der Notizdatei gestartet. Bitte sicher aufbewahren.";
+      });
+      document.getElementById("notes-import").addEventListener("change", async (event) => {
+        const input = event.currentTarget;
+        const file = input.files[0];
+        if (!file) return;
+        if (!notesReady(backupStatus)) { input.value = ""; return; }
+        if (file.size > 5 * 1024 * 1024) {
+          backupStatus.textContent = "Die Notizdatei ist zu gross (maximal 5 MB).";
+          input.value = "";
+          return;
+        }
+        let data;
+        try {
+          data = JSON.parse(await file.text());
+        } catch (error) {
+          backupStatus.textContent = "Die Notizdatei konnte nicht gelesen werden oder ist kein gültiges JSON.";
+          input.value = "";
+          return;
+        }
+        const valid = data && data.format === "costa-rica-2027-notes" && data.version === 1 &&
+          data.entries && typeof data.entries === "object" && !Array.isArray(data.entries) &&
+          Object.keys(data.entries).every((id) => noteSources.has(id)) &&
+          Object.values(data.entries).every((entries) => Array.isArray(entries) && entries.every((entry) =>
+            entry && typeof entry.notes === "string" && typeof entry.url === "string"));
+        if (!valid) {
+          backupStatus.textContent = "Die Datei hat kein gültiges Costa-Rica-Notizformat. Es wurde nichts importiert.";
+          input.value = "";
+          return;
+        }
+        if (!notesReady(backupStatus)) { input.value = ""; return; }
+        for (const [id, entries] of Object.entries(data.entries)) {
+          if (!noteSources.get(id).merge(entries)) {
+            backupStatus.textContent = "Import bei " + stops[id].place + " fehlgeschlagen. Bereits importierte Stationen bleiben gespeichert.";
+            input.value = "";
+            return;
+          }
+        }
+        backupStatus.textContent = "Notizen importiert; vorhandene Einträge bleiben erhalten.";
+        input.value = "";
+      });
       function openSelectedStop() {
         const target = document.getElementById(location.hash.slice(1));
         if (target && target.matches("article.stop")) target.querySelector(".stop-toggle").open = true;
@@ -654,7 +893,8 @@
         const selected = event.target.closest("a[href^='#']");
         if (!selected) return;
         const target = document.getElementById(selected.hash.slice(1));
-        if (target) target.querySelector(".stop-toggle").open = true;
+        const details = target && target.querySelector(".stop-toggle");
+        if (details) details.open = true;
         stopMenu.open = false;
       });
       stopMenu.addEventListener("keydown", (event) => {
@@ -703,24 +943,19 @@
       const printArea = document.getElementById("print-itinerary");
       const pdfStatus = document.getElementById("pdf-status");
       document.getElementById("export-pdf").addEventListener("click", () => {
-        for (const source of noteSources.values()) {
-          if (!source.loaded()) {
-            pdfStatus.textContent = "Export nicht möglich: Notizen konnten nicht geladen werden. Bitte Browser-Speicher prüfen.";
-            source.focus();
-            return;
-          }
-          if (source.hasDraft()) {
-            pdfStatus.textContent = "Bitte offene Notizen zuerst speichern oder die Bearbeitung abbrechen.";
-            source.focus();
-            return;
-          }
+        if (!notesReady(pdfStatus)) return;
+        if (document.getElementById("pdf-stays").checked && !staysAvailable) {
+          pdfStatus.textContent = "Export mit Unterkünften nicht möglich: Auswahl konnte nicht geladen werden.";
+          return;
         }
         printArea.replaceChildren();
         const title = document.createElement("h1");
         title.textContent = "Costa Rica 2027 – Route & Notizen";
         const intro = document.createElement("p");
         intro.textContent = "16. April – 17. Mai 2027 · 31 Nächte · 2 Personen";
-        printArea.append(title, intro);
+        const flights = document.createElement("p");
+        flights.textContent = "Hinflug: LX 8036 · 16. April 2027, 10:10 · Zürich → San José\nRückflug: LX 8038 · 17. Mai 2027, 18:50 · San José → Zürich\nZeiten und Flughäfen anhand der Buchung bestätigen.";
+        printArea.append(title, intro, flights);
         for (const [id, source] of noteSources) {
           const stop = document.getElementById(id);
           const article = document.createElement("article");
@@ -749,6 +984,17 @@
           routeLink.textContent = sourceRoute.querySelector("a").textContent;
           nextRoute.append("Nächste Etappe: ", routeLink, sourceRoute.childNodes[2] ? sourceRoute.childNodes[2].textContent : "");
           article.append(heading, date, description, highlights, activityHeading, activities, transfer, nextRoute);
+          const chosenStays = document.getElementById("pdf-stays").checked ? selectedStays.filter((stay) => stay.stopId === id) : [];
+          if (chosenStays.length) {
+            const stayHeading = document.createElement("h3");
+            stayHeading.textContent = "Markierte Unterkünfte";
+            article.append(stayHeading);
+            for (const stay of chosenStays) {
+              const paragraph = document.createElement("p");
+              link(paragraph, stay.name, stay.url);
+              article.append(paragraph);
+            }
+          }
           if (source.entries().length) {
             const notesHeading = document.createElement("h3");
             notesHeading.textContent = "Eigene Notizen";
