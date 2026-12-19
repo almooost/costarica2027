@@ -13,6 +13,7 @@
     .stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--lime);color:var(--dark);border-radius:3px;position:relative;margin-top:-1px}.stats div{padding:20px 24px;border-right:1px solid #1743332e}.stats div:last-child{border:0}.stats strong{font-family:Georgia,serif;font-size:1.6rem;line-height:1.1;display:block}.stats span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
     section{padding:74px 0}.section-top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}.section-top p{max-width:470px;color:var(--muted);margin:0}.section-top h2{font-size:clamp(2.6rem,5vw,4.2rem);font-weight:400;letter-spacing:-.04em;margin:8px 0 0}.section-top .eyebrow{color:#8b673e}.route{display:flex;flex-wrap:wrap;gap:9px}.route a{background:#e8ede0;border:1px solid #d6e0d1;border-radius:99px;text-decoration:none;padding:8px 14px;font-size:.83rem;font-weight:650}.route a:hover{background:var(--lime)}
     .stops{padding-top:10px}.stop{background:var(--paper);border:1px solid var(--line);border-radius:8px;margin-bottom:18px;display:grid;grid-template-columns:220px 1fr;overflow:hidden;scroll-margin-top:20px}.stop-aside{background:#e8eee1;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}.number{font:400 3.4rem/1 Georgia,serif;color:#8da590}.date{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800}.nights{display:block;color:#60786b;margin-top:3px;letter-spacing:0;text-transform:none;font-weight:500}.stop-body{padding:28px 32px}.stop-body h3{font-size:2.25rem;font-weight:400;letter-spacing:-.03em;margin:0 0 7px}.tagline{color:var(--muted);margin-bottom:20px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}.label{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#8b673e;margin-bottom:8px}.columns p,.columns ul{font-size:.92rem;margin:0}.columns ul{padding-left:19px}.columns li+li{margin-top:6px}.hotel{display:block;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:8px}.hotel:hover{border-color:#7c9f79;background:#f8fbf2}.hotel strong{display:block;font-size:.95rem}.hotel span{font-size:.8rem;color:var(--muted)}.score{color:#216246!important;font-weight:800}.transfer{border-top:1px solid var(--line);margin:18px 0 0;padding-top:14px;color:var(--muted);font-size:.85rem}.transfer b{color:var(--ink)}
+    .extras{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}.extra-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.extra-links a{font-size:.8rem;font-weight:700;color:#205d46;background:#edf3e6;padding:7px 10px;border-radius:4px;text-decoration:none}.extra-links a:hover{text-decoration:underline}.suggestion{background:#f5f8f0;border:1px solid var(--line);border-radius:6px;padding:14px}.suggestion summary{cursor:pointer;font-size:.9rem;font-weight:750}.suggestion label{display:block;font-size:.8rem;font-weight:700;margin:12px 0 4px}.suggestion input,.suggestion textarea{display:block;width:100%;font:inherit;font-size:.9rem;color:var(--ink);border:1px solid #aebfb0;border-radius:4px;background:white;padding:9px}.suggestion textarea{min-height:90px;resize:vertical}.suggestion button{border:0;border-radius:4px;background:var(--dark);color:white;font:inherit;font-size:.85rem;font-weight:700;padding:9px 14px;margin-top:12px;cursor:pointer}.suggestion button:hover{background:#266452}.suggestion .hint{font-size:.78rem;color:var(--muted);margin:8px 0 0}.save-status{font-size:.8rem;min-height:1.4em;margin:8px 0 0;color:#205d46}
     .notes{background:#e4ecdc}.note-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.note{background:#f8faf2;padding:24px;border-radius:6px}.note h3{font-size:1.35rem;font-weight:400;margin-bottom:10px}.note p{font-size:.88rem;color:#526b5c;margin:0}.sources{font-size:.87rem;color:var(--muted);padding:44px 0}.sources p{max-width:850px}.sources a{color:var(--ink)}footer{background:var(--dark);color:#d8e8d9;padding:30px 0;font-size:.83rem}footer .wrap{display:flex;justify-content:space-between;gap:20px}
     @media(max-width:720px){.hero{padding-bottom:42px}.hero-grid{grid-template-columns:1fr;padding-top:55px;gap:18px}.hero-note{max-width:none}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid #1743332e}.section-top{display:block}.section-top p{margin-top:14px}.stop{grid-template-columns:1fr}.stop-aside{flex-direction:row;align-items:end;padding:18px 22px}.number{font-size:2.5rem}.date{text-align:right}.stop-body{padding:24px 22px}.columns{grid-template-columns:1fr;gap:20px}.note-grid{grid-template-columns:1fr}section{padding:52px 0}footer .wrap{display:block}}
   </style>
@@ -42,9 +43,105 @@
       <article class="stop" id="tortuguero"><div class="stop-aside"><span class="number">09</span><div class="date">11. – 15. Mai<span class="nights">4 Nächte · Karibik</span></div></div><div class="stop-body"><h3>Tortuguero</h3><p class="tagline">Mit dem Boot durch ein Labyrinth aus grünen Kanälen.</p><div class="columns"><div><p class="label">Übernachten · 11.–15. Mai</p><a class="hotel" href="https://www.booking.com/hotel/cr/tortuga-lodge-amp-gardens.html"><strong>Tortuga Lodge ↗</strong><span><span class="score">9,2 / 10</span> · Flusslage und Dschungelgarten</span></a><a class="hotel" href="https://www.booking.com/hotel/cr/valverde-glamping-suites-amp-ecolodge.html"><strong>Valverde Tortuguero ↗</strong><span><span class="score">9,0 / 10</span> · Lodge am Wasser mit Pool</span></a></div><div><p class="label">Zeit für</p><ul><li>Frühmorgens geführte Kanu- oder Bootsfahrt durch die Kanäle.</li><li>Dorfspaziergang und geführte Regenwaldwanderung.</li><li>Schildkröten nur mit zugelassenem Guide beobachten: Mai ist nicht die Hauptsaison der Grünen Meeresschildkröte; Sichtungen sind nie garantiert.</li></ul></div></div><p class="transfer"><b>Weiterfahrt:</b> La Fortuna → La Pavona etwa 4–5 Std., Auto auf bewachtem Parkplatz lassen; anschliessend Boot ca. 1–1½ Std. Lodge-Transfer und letzte Abfahrt vorab bestätigen. Tortuguero ist nicht per Strasse erreichbar.</p></div></article>
       <article class="stop" id="alajuela-ab"><div class="stop-aside"><span class="number">10</span><div class="date">15. – 17. Mai<span class="nights">2 Nächte · Ausklang</span></div></div><div class="stop-body"><h3>Alajuela</h3><p class="tagline">Noch einmal Bergluft schnuppern, bevor es nach Hause geht.</p><div class="columns"><div><p class="label">Übernachten · 15.–17. Mai</p><a class="hotel" href="https://www.booking.com/hotel/cr/hacienda-escondida.html"><strong>Hacienda Escondida ↗</strong><span><span class="score">9,1 / 10</span> · entspannter Abschluss nahe SJO</span></a></div><div><p class="label">Zeit für</p><ul><li>Kaffeefarm im Zentraltal besuchen und die Reise gemütlich ausklingen lassen.</li><li>Optional Vulkan Poás: Öffnung, Aktivität und Tickets kurzfristig prüfen.</li><li>Am 17. Mai ausreichend Zeit für Mietwagenrückgabe und Flughafen einplanen.</li></ul></div></div><p class="transfer"><b>Weiterfahrt:</b> Boot nach La Pavona, anschliessend etwa 3–4½ Std. nach Alajuela; Verkehrs- und Bootspuffer einplanen.</p></div></article>
     </div></section>
-    <section class="notes"><div class="wrap"><div class="section-top"><div><span class="eyebrow">Gut zu wissen</span><h2>Vor der Abreise.</h2></div><p>Die Route ist ein Vorschlag. Fahrzeiten sind grobe Richtwerte ohne Gewähr; Wetter, Verkehr und Bootsfahrpläne können sie verändern.</p></div><div class="note-grid"><div class="note"><h3>Früh reservieren</h3><p>Corcovado mit zugelassenem Guide und Eintritt organisieren. Für Manuel Antonio und weitere Parks Tickets und Regeln über <a href="https://serviciosenlinea.sinac.go.cr/">SINAC</a> prüfen. Verfügbarkeit kann begrenzt sein.</p></div><div class="note"><h3>Unterwegs mit 4×4</h3><p>April und Mai liegen am Übergang zur Regenzeit. Möglichst bei Tageslicht fahren, Zeitpuffer einplanen und Bedingungen vor Ort prüfen. Bootstransfers nach Drake Bay und Tortuguero vorab abstimmen.</p></div><div class="note"><h3>Hotels &amp; Preise</h3><p>Bewertungen sind Booking.com-Gästewertungen, recherchiert am 19. Dezember 2026; sie ändern sich. Für zwei Personen die angegebenen Daten, aktuelle Preise, Steuern, Stornobedingungen und Verfügbarkeit direkt prüfen. Keine Buchung ist erfolgt.</p></div></div></div></section>
-    <div class="sources wrap"><p><strong>Quellen &amp; Planung:</strong> Die Hotelnamen verlinken direkt auf die jeweiligen Booking.com-Einträge; die Bewertung für Hideaway Rio Celeste und Kakao Lodge stammt aus der <a href="https://www.booking.com/city/cr/bijagua.id.html">Bijagua-Übersicht</a>. Weitere Hinweise: <a href="https://nationalparksatlas.com/en/costa-rica">Nationalparks &amp; Corcovado</a> · <a href="https://ticotravel.com/how-to-buy-costa-rica-national-park-tickets-on-sinac/">Parktickets &amp; Schliesszeiten</a> · <a href="https://puraosa.com/getting-to-drake-bay">Anreise Drake Bay</a> · <a href="https://tortuguero-national-park.com/plan-your-visit/">Anreise Tortuguero &amp; Schildkrötensaison</a>. Zeiten und Regeln vor Ort erneut prüfen.</p></div>
+    <section class="notes"><div class="wrap"><div class="section-top"><div><span class="eyebrow">Gut zu wissen</span><h2>Vor der Abreise.</h2></div><p>Die Route ist ein Vorschlag. Fahrzeiten sind grobe Richtwerte ohne Gewähr; Wetter, Verkehr und Bootsfahrpläne können sie verändern.</p></div><div class="note-grid"><div class="note"><h3>Früh reservieren</h3><p>Corcovado mit zugelassenem Guide und Eintritt organisieren. Für Manuel Antonio und weitere Parks Tickets und Regeln über <a href="https://serviciosenlinea.sinac.go.cr/">SINAC</a> prüfen. Verfügbarkeit kann begrenzt sein.</p></div><div class="note"><h3>Unterwegs mit 4×4</h3><p>April und Mai liegen am Übergang zur Regenzeit. Möglichst bei Tageslicht fahren, Zeitpuffer einplanen und Bedingungen vor Ort prüfen. Bootstransfers nach Drake Bay und Tortuguero vorab abstimmen.</p></div><div class="note"><h3>Hotels &amp; Preise</h3><p>Booking.com-Bewertungen stammen vom 19. Dezember 2026. Airbnb-Bewertungen sind auf einer eigenen 5-Punkte-Skala angegeben. Alle Werte ändern sich; Preise, Steuern, Verfügbarkeit und Bedingungen für zwei Personen direkt prüfen. Keine Buchung ist erfolgt.</p></div></div></div></section>
+    <div class="sources wrap"><p><strong>Quellen &amp; Planung:</strong> Die Hotelnamen verlinken direkt auf die jeweiligen Booking.com-Einträge; die Bewertung für Hideaway Rio Celeste und Kakao Lodge stammt aus der <a href="https://www.booking.com/city/cr/bijagua.id.html">Bijagua-Übersicht</a>. Airbnb-Beispiele und direkte Hotelseiten sind bei den jeweiligen Stationen verlinkt; Bewertungen und Unterkunftsbeschreibungen wurden am 19. Dezember 2026 recherchiert und sind keine Live-Daten. Weitere Hinweise: <a href="https://www.visitcostarica.com/">Offizielles Tourismusportal</a> · <a href="https://nationalparksatlas.com/en/costa-rica">Nationalparks &amp; Corcovado</a> · <a href="https://ticotravel.com/how-to-buy-costa-rica-national-park-tickets-on-sinac/">Parktickets &amp; Schliesszeiten</a> · <a href="https://puraosa.com/getting-to-drake-bay">Anreise Drake Bay</a> · <a href="https://tortuguero-national-park.com/plan-your-visit/">Anreise Tortuguero &amp; Schildkrötensaison</a>. Zeiten und Regeln vor Ort erneut prüfen.</p></div>
   </main>
   <footer><div class="wrap"><span>Pura vida · Costa Rica 2027</span><span>Mit Vorfreude geplant für zwei.</span></div></footer>
+  <script>
+    (() => {
+      const stops = {
+        "alajuela-an": {place:"Alajuela, Costa Rica", in:"2027-04-16", out:"2027-04-17"},
+        uvita: {place:"Uvita, Costa Rica", in:"2027-04-17", out:"2027-04-20", direct:[["Hotel FAREMITI","https://www.hotel-uvita.com/"]]},
+        drake: {place:"Drake Bay, Costa Rica", in:"2027-04-20", out:"2027-04-24", direct:[["Fauna Lodge","https://faunalodge.com/"],["Aguila de Osa","https://aguiladeosa.com/"]], airbnb:["Drake Bay Viewpoint · 4,9/5 · einfache Unterkunft mit Meerblick","https://www.airbnb.com/rooms/48395188"]},
+        manuel: {place:"Manuel Antonio, Costa Rica", in:"2027-04-24", out:"2027-04-27", direct:[["The Falls","https://fallsresortcr.com/"]]},
+        samara: {place:"Sámara, Costa Rica", in:"2027-04-27", out:"2027-05-02", direct:[["Samara Palm Lodge","https://www.samarapalmlodge.com/"]], airbnb:["Doppelzimmer am Strand · 4,9/5 · Frühstück und Pool","https://www.airbnb.com/rooms/49658148"]},
+        monteverde: {place:"Monteverde, Costa Rica", in:"2027-05-02", out:"2027-05-05", direct:[["Monteverde Lodge","https://www.monteverdelodge.com/"],["Cala Lodge","https://calalodge.com/inicio/"]], airbnb:["Cloud Forest Sanctuary · 4,9/5 · Haus im Grünen","https://www.airbnb.com/rooms/4303926"]},
+        bijagua: {place:"Bijagua, Costa Rica", in:"2027-05-05", out:"2027-05-07", direct:[["Hideaway Río Celeste","https://www.riocelestehideaway.com/"]]},
+        fortuna: {place:"La Fortuna, Costa Rica", in:"2027-05-07", out:"2027-05-11", direct:[["Arenal Glamping","https://www.arenalglamping.com/"]], airbnb:["Casa Horizonte · 5,0/5 · Haus mit Pool und Vulkanblick","https://www.airbnb.com/rooms/1697981003395693471"]},
+        tortuguero: {place:"Tortuguero, Costa Rica", in:"2027-05-11", out:"2027-05-15", direct:[["Tortuga Lodge","https://boena.com/tortugalodge.html"]], airbnb:["Lirios del Río · 4,93/5 · Apartment mit Flussblick","https://www.airbnb.com/rooms/1462584148134490573"]},
+        "alajuela-ab": {place:"Alajuela, Costa Rica", in:"2027-05-15", out:"2027-05-17"}
+      };
+      function link(parent, text, href) {
+        const a = document.createElement("a");
+        a.textContent = text;
+        a.href = href;
+        parent.append(a);
+      }
+      for (const [id, stop] of Object.entries(stops)) {
+        const article = document.getElementById(id);
+        const extra = document.createElement("div");
+        extra.className = "extras";
+        const label = document.createElement("p");
+        label.className = "label";
+        label.textContent = "Vergleichen & eigene Ideen";
+        extra.append(label);
+        const links = document.createElement("div");
+        links.className = "extra-links";
+        const params = new URLSearchParams({checkin:stop.in, checkout:stop.out, adults:"2"});
+        link(links, "Airbnb-Suche · 2 Personen ↗", "https://www.airbnb.com/s/" + encodeURIComponent(stop.place) + "/homes?" + params);
+        for (const [name, url] of stop.direct || []) link(links, name + " · direkt ↗", url);
+        if (stop.airbnb) link(links, "Airbnb: " + stop.airbnb[0] + " ↗", stop.airbnb[1]);
+        extra.append(links);
+        const details = document.createElement("details");
+        details.className = "suggestion";
+        const summary = document.createElement("summary");
+        summary.textContent = "Eigene Vorschläge & Notizen";
+        details.append(summary);
+        const hint = document.createElement("p");
+        hint.className = "hint";
+        hint.textContent = "Nur in diesem Browser auf diesem Gerät gespeichert, nicht mit anderen geteilt. Browserdaten löschen entfernt die Notizen.";
+        details.append(hint);
+        const form = document.createElement("form");
+        const notesLabel = document.createElement("label");
+        notesLabel.htmlFor = id + "-notes";
+        notesLabel.textContent = "Ideen, Unterkünfte oder Ausflüge";
+        const notes = document.createElement("textarea");
+        notes.id = id + "-notes";
+        notes.placeholder = "Deine Ideen für diese Station …";
+        const urlLabel = document.createElement("label");
+        urlLabel.htmlFor = id + "-url";
+        urlLabel.textContent = "Link zu einer Idee (optional)";
+        const url = document.createElement("input");
+        url.id = id + "-url";
+        url.type = "url";
+        url.placeholder = "https://";
+        const save = document.createElement("button");
+        save.type = "submit";
+        save.textContent = "Notizen speichern";
+        const status = document.createElement("p");
+        status.className = "save-status";
+        status.setAttribute("role", "status");
+        form.append(notesLabel, notes, urlLabel, url, save, status);
+        details.append(form);
+        extra.append(details);
+        article.querySelector(".stop-body").append(extra);
+        const key = "costa-rica-2027-suggestion-" + id;
+        try {
+          const saved = localStorage.getItem(key);
+          if (saved !== null) {
+            const data = JSON.parse(saved);
+            if (!data || typeof data.notes !== "string" || typeof data.url !== "string") throw new Error("Ungültiges Format");
+            notes.value = data.notes;
+            url.value = data.url;
+          }
+        } catch (error) {
+          status.textContent = "Gespeicherte Notizen konnten nicht geladen werden. Browser-Speicher prüfen.";
+        }
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (url.value && !/^https?:\/\//i.test(url.value)) {
+            status.textContent = "Bitte einen Link mit https:// oder http:// eingeben.";
+            return;
+          }
+          try {
+            localStorage.setItem(key, JSON.stringify({notes:notes.value, url:url.value}));
+            status.textContent = "Auf diesem Gerät gespeichert.";
+          } catch (error) {
+            status.textContent = "Speichern nicht möglich. Bitte Browser-Speicher prüfen.";
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
