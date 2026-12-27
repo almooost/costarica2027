@@ -1,11 +1,21 @@
-# Costa Rica 2027
+# Geschützte Website
 
-Eine Reiseroute für zwei Personen vom 16. April bis 17. Mai 2027.
+Die Website entschlüsselt ihren Inhalt nach Eingabe des PINs im Browser. Der PIN wird nicht gespeichert oder an einen Server gesendet; nach dem Neuladen ist er erneut erforderlich.
 
-## Homepage öffnen
+Die Seite war zuvor öffentlich. Frühere Versionen im Git-Verlauf und bereits gespeicherte Kopien bleiben öffentlich zugänglich. Ein sechsstelliger PIN bietet nur begrenzten Schutz.
 
-Die öffentliche Website ist unter https://almooost.github.io/costarica2027/ verfügbar. Alternativ `index.html` herunterladen und in einem aktuellen Browser öffnen. JavaScript aktiviert unter anderem die Vergleichslinks, die Karte und den PDF-Druck.
+## Inhalt bearbeiten
 
-Budget, Checklisten und die Unterkunftsauswahl liegen nur im lokalen Browser-Speicher des jeweiligen Geräts und werden nicht synchronisiert. Frühere Notizen und ihre Links werden beim nächsten Öffnen der aktualisierten Seite auf dieser Seitenadresse aus dem lokalen Speicher gelöscht. Andere Geräte, Seitenadressen und bereits heruntergeladene Sicherungsdateien sind davon nicht betroffen.
+Mit Node.js den Inhalt ausserhalb des Repositorys entschlüsseln, bearbeiten und wieder verschlüsseln:
 
-Bewertungen und Anbieterangaben sind recherchierte Momentaufnahmen, keine Live-Abfragen. Der Link für Henars Unterkunft in Drake Bay führt zum Kartenstandort, nicht zu einem Airbnb-Inserat. Preise, Verfügbarkeit, Bewertungen, Mietwagenbedingungen und Buchungsbedingungen bitte vor der Buchung bei den Anbietern prüfen.
+```sh
+umask 077
+workdir="$(mktemp -d)"
+node tools/site-lock.mjs decrypt site.enc.json "$workdir/site.html"
+# "$workdir/site.html" bearbeiten
+node tools/site-lock.mjs encrypt "$workdir/site.html" site.enc.json
+rm "$workdir/site.html"
+rmdir "$workdir"
+```
+
+Das Werkzeug fragt nach dem PIN, ohne ihn auf einem Terminal anzuzeigen. Niemals den PIN oder die entschlüsselte Datei ins Repository einchecken. Das Löschen der temporären Datei garantiert keine sichere Löschung auf dem Datenträger. Die Seite benötigt HTTPS oder localhost für die Browser-Entschlüsselung.
